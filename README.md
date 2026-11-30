@@ -1,27 +1,50 @@
-# CalculadoraAngular
+# Calculadora de Médias
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.19.
+Aplicação em **Angular** para calcular a média de 4 notas, mostrar se o aluno foi aprovado, ficou de recuperação ou foi reprovado, e guardar o histórico dos cálculos.
 
-## Development server
+## Funcionalidades
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- **Calcular a média** de 4 notas, de 0 a 10 (aceita casas decimais).
+- **Validar as notas**: mostra um aviso se alguma nota ficar em branco ou fora do intervalo de 0 a 10.
+- **Mostrar o resultado** com o status do aluno:
 
-## Code scaffolding
+  | Média | Status |
+  | --- | --- |
+  | 7 ou mais | Aprovado |
+  | de 5 a 6,99 | Recuperação |
+  | abaixo de 5 | Reprovado |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Histórico** de todas as médias calculadas, com as notas e o status de cada uma. Ele fica salvo no navegador (LocalStorage) e pode ser apagado.
 
-## Build
+## Páginas
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+| Rota | Página |
+| --- | --- |
+| `/` | Início, com a apresentação das funcionalidades |
+| `/calculadora` | Formulário com as 4 notas |
+| `/resultado/:media` | Média calculada e status do aluno |
+| `/historico` | Lista das médias já calculadas |
 
-## Running unit tests
+## O que o projeto usa de Angular
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Componentes separados por página: `home`, `calculadora`, `resultado` e `historico`
+- Rotas com parâmetro (`/resultado/:media`) e redirecionamento de rotas inválidas para o início
+- Serviço (`MediaService`) com a regra de cálculo e o histórico, compartilhado entre as páginas
+- Formulário com `ngModel` (two-way data binding)
+- `@HostBinding`, `@HostListener`, `@ViewChild` e `Renderer2`
+- Modelo tipado (`MediaRecord`) e `enum` para o status
 
-## Running end-to-end tests
+## Como executar
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+É preciso ter o [Node.js](https://nodejs.org) instalado.
 
-## Further help
+```bash
+npm install
+npm start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Depois, abra http://localhost:4200 no navegador.
+
+## Tecnologias
+
+Angular 19 · TypeScript · HTML · CSS
